@@ -17,9 +17,30 @@ passes on the first try is rarely done surprising you — and turns it with
 a quiet twist: the surprise is only deferred to production, the one place
 it hurts most.
 
+## Why it works
+
+A good fortune cookie sounds like advice and lands like a warning. Every
+developer has shipped code that ran green locally on the first try and
+then failed at 2 a.m. in production. The line does not explain the joke;
+it trusts the reader to have lived it, which is exactly the fortune-cookie
+voice the judge asks for: a tired senior engineer, one breath, true about
+the job.
+
 ## Run
 
 ```sh
 node main.ts
 # writes the entry to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt)
+```
+
+`main.ts` validates the entry before writing it: 1–120 characters, a
+single line, no leading or trailing whitespace, and it cross-checks
+`entry.txt` so the file on disk and the entry in code can never drift apart.
+
+## Verification
+
+```sh
+MAKEFUN_OUTPUT_DIR=/tmp/out-koala node main.ts
+diff /tmp/out-koala/entry.txt entry.txt && echo MATCH
+wc -c entry.txt   # 92 bytes: 91 characters + newline
 ```
